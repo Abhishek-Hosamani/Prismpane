@@ -1,0 +1,172 @@
+/* Squeegee before/after — owner: "squeegee-compare" agent.
+   --pos: 0% = fully dirty, 100% = fully clean (clean side is LEFT of the blade). */
+
+.compare__frame { cursor: ew-resize; }
+.compare__frame.is-dragging { cursor: grabbing; }
+
+/* dirty layer lives to the right of the blade */
+.compare__frame .compare__img--before { clip-path: inset(0 0 0 var(--pos, 50%)); }
+.compare__frame .compare__img--before .compare__tag { left: auto; right: clamp(1rem, 2vw, 1.5rem); }
+.compare__frame .compare__img--after .compare__tag { right: auto; left: clamp(1rem, 2vw, 1.5rem); }
+
+/* tags fade with each side's visible width (see --tag-a / --tag-b set in JS) */
+.compare__frame .compare__img--after .compare__tag { opacity: var(--tag-a, 1); }
+.compare__frame .compare__img--before .compare__tag { opacity: var(--tag-b, 1); }
+
+/* ---------- squeegee ---------- */
+.compare__handle.squeegee {
+  position: absolute; z-index: 4; top: 0; bottom: 0; left: var(--pos, 50%);
+  width: 56px; margin-left: -28px; display: block;
+  touch-action: none; outline: none; cursor: grab;
+  --tilt: 0deg; --lift: 0px; --gt: 0deg;
+}
+.compare__frame.is-dragging .compare__handle.squeegee { cursor: grabbing; }
+.compare__handle.squeegee::before, .compare__handle.squeegee::after { content: none; }
+
+.sq__tool {
+  position: absolute; inset-block: 0; left: 50%; width: 20px; margin-left: -10px;
+  transform: rotate(calc(var(--tilt) + var(--gt))); transform-origin: 50% 50%;
+  will-change: transform;
+  transition: filter .4s var(--ease-out);
+  filter: drop-shadow(10px 8px 10px rgba(11, 27, 43, .28));
+}
+/* brushed-metal channel */
+.sq__channel {
+  position: absolute; inset: 0 0 0 6px; border-radius: 4px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .0) 0 1px, rgba(255, 255, 255, .22) 1px 2px),
+    linear-gradient(90deg, #7d8996, #eef3f8 35%, #b3bdc8 62%, #5f6b78);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35), 6px 0 18px -4px rgba(11, 27, 43, .4);
+}
+/* black rubber blade, full height */
+.sq__rubber {
+  position: absolute; inset-block: 0; left: 0; width: 7px; border-radius: 3px 1px 1px 3px;
+  background: linear-gradient(90deg, #020406, #1c252f 70%, #0a0f14);
+  box-shadow: inset 1px 0 0 rgba(255, 255, 255, .18);
+}
+.sq__shine {
+  position: absolute; inset-block: 5%; left: 11px; width: 2px; border-radius: 2px;
+  background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, .95) 20%, rgba(255, 255, 255, .95) 70%, transparent);
+}
+/* specular glint sweeping the metal as it tilts */
+.sq__glint {
+  position: absolute; left: 7px; right: 1px; top: 12%; height: 22%; border-radius: 3px; pointer-events: none;
+  background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, .85), transparent);
+  mix-blend-mode: overlay; opacity: .9;
+  transform: translateY(calc(var(--tilt) * 8px));
+}
+
+/* soap suds along the leading (dirty) edge */
+.sq__foam {
+  position: absolute; inset-block: 0; left: 100%; width: 0; pointer-events: none;
+}
+.sq__foam::before {
+  content: ''; position: absolute; inset-block: -2px; left: -2px; width: 36px;
+  background:
+    radial-gradient(circle at 70% 4%, #fff 0 5px, transparent 6px),
+    radial-gradient(circle at 40% 11%, rgba(255,255,255,.95) 0 7px, transparent 8px),
+    radial-gradient(circle at 75% 19%, #fff 0 4px, transparent 5px),
+    radial-gradient(circle at 30% 27%, rgba(255,255,255,.9) 0 6px, transparent 7px),
+    radial-gradient(circle at 65% 36%, #fff 0 8px, transparent 9px),
+    radial-gradient(circle at 35% 45%, rgba(255,255,255,.95) 0 5px, transparent 6px),
+    radial-gradient(circle at 72% 54%, #fff 0 6px, transparent 7px),
+    radial-gradient(circle at 30% 63%, rgba(255,255,255,.9) 0 8px, transparent 9px),
+    radial-gradient(circle at 68% 72%, #fff 0 5px, transparent 6px),
+    radial-gradient(circle at 38% 80%, rgba(255,255,255,.95) 0 6px, transparent 7px),
+    radial-gradient(circle at 72% 89%, #fff 0 7px, transparent 8px),
+    radial-gradient(circle at 35% 96%, rgba(255,255,255,.9) 0 5px, transparent 6px),
+    linear-gradient(to right, rgba(255,255,255,.7), transparent);
+  filter: drop-shadow(0 0 2px rgba(120, 190, 220, .7)) drop-shadow(0 1px 1px rgba(11, 27, 43, .2));
+  -webkit-mask-image: linear-gradient(to right, #000 35%, transparent);
+  mask-image: linear-gradient(to right, #000 35%, transparent);
+}
+
+/* handle (T-stem + chunky grip) sticking out into the dirty side */
+.sq__arm {
+  position: absolute; top: 50%; left: 100%; height: 0; width: 0;
+  transition: transform .45s var(--ease-out);
+  transform-origin: 0 50%;
+}
+.sq__neck {
+  position: absolute; left: -4px; top: -7px; width: clamp(24px, 4vw, 40px); height: 14px;
+  background: linear-gradient(to bottom, #f4f8fb, #98a5b2 45%, #5d6976);
+  border-radius: 2px;
+}
+.sq__grip {
+  position: absolute; left: clamp(20px, 3.8vw, 36px); top: -19px; height: 38px;
+  width: clamp(54px, 8vw, 86px); border-radius: 12px 22px 22px 12px;
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, .14) 0 2px, transparent 2px 8px),
+    linear-gradient(120deg, #2EC4D6 0%, #6C8CFF 62%, #B79CFF 100%);
+  box-shadow: inset 0 -6px 10px rgba(11, 27, 43, .22), inset 0 2px 0 rgba(255, 255, 255, .5), 0 14px 22px -8px rgba(11, 27, 43, .45);
+}
+.sq__grip-hl {
+  position: absolute; left: 10px; right: 16px; top: 5px; height: 6px; border-radius: 6px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, .75), rgba(255, 255, 255, .15));
+}
+/* "Drag the squeegee" pill */
+.sq__label {
+  position: absolute; left: clamp(20px, 3.8vw, 36px); top: -62px; padding: .4rem .8rem; white-space: nowrap;
+  font: 600 .72rem/1 var(--font-sans, inherit); letter-spacing: .04em; color: var(--ink, #0b1b2b);
+  background: rgba(255, 255, 255, .78); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, .9); border-radius: 999px;
+  box-shadow: 0 8px 20px -8px rgba(11, 27, 43, .35);
+  transition: opacity .5s var(--ease-out), transform .5s var(--ease-out);
+}
+.sq__label::after { /* little stem tying the pill to the grip */
+  content: ''; position: absolute; left: 22px; top: 100%; width: 1px; height: 14px; background: rgba(11, 27, 43, .3);
+}
+.compare__frame.has-dragged .sq__label { opacity: 0; transform: translateY(6px); }
+
+/* flipped: handle swings to the clean side near the right edge so it stays visible */
+.compare__handle.is-flip .sq__arm { left: auto; right: 100%; transform: scaleX(-1); }
+.compare__handle.is-flip .sq__label { transform: scaleX(-1); }
+.compare__handle.is-flip .sq__neck, .compare__handle.is-flip .sq__grip { /* keep gradients reading the same */ }
+.compare__frame.has-dragged .compare__handle.is-flip .sq__label { transform: scaleX(-1) translateY(6px); }
+
+/* hover lifts, grab tilts further */
+.compare__handle.squeegee:hover .sq__arm { transform: translateY(-3px) scale(1.05); }
+.compare__handle.squeegee.is-flip:hover .sq__arm { transform: translateY(-3px) scale(-1.05, 1.05); }
+.compare__handle.squeegee:hover .sq__tool { filter: drop-shadow(14px 14px 14px rgba(11, 27, 43, .32)); }
+.compare__frame.is-dragging .compare__handle.squeegee { --gt: -4deg; }
+.compare__frame.is-dragging .compare__handle.squeegee .sq__arm { transform: scale(1.04); }
+.compare__frame.is-dragging .compare__handle.squeegee.is-flip .sq__arm { transform: scale(-1.04, 1.04); }
+.compare__handle.squeegee:focus-visible .sq__channel { outline: 2px solid var(--accent); outline-offset: 2px; }
+.compare__handle.squeegee:focus-visible .sq__grip { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* glossy wet sheet just behind the blade (clean side) */
+.sq__sheen {
+  position: absolute; inset-block: 0; right: 50%; width: clamp(40px, 7vw, 96px); margin-right: 10px;
+  pointer-events: none;
+  background:
+    linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, .35) 45%, transparent 60%),
+    linear-gradient(to left, rgba(255, 255, 255, .6), rgba(190, 235, 255, .26) 40%, transparent);
+  mix-blend-mode: screen;
+}
+.sq__sheen::after {
+  content: ''; position: absolute; inset-block: 0; right: 0; width: 2px;
+  background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, .9) 10%, rgba(255, 255, 255, .9) 90%, transparent);
+  filter: blur(.5px);
+}
+
+/* ---------- drips ---------- */
+.compare__drips { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
+.compare__drip {
+  position: absolute; width: 4px; height: 9px; margin-left: -6px; border-radius: 50% 50% 55% 55% / 35% 35% 65% 65%;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, .9), rgba(170, 220, 245, .55));
+  box-shadow: 0 0 4px rgba(255, 255, 255, .6);
+  opacity: 0; --dx: -2px; --len: 80px; --dur: 1.4s;
+}
+.compare__drip.is-run { animation: compare-drip var(--dur) cubic-bezier(.5, 0, .9, .6) forwards; }
+@keyframes compare-drip {
+  0% { opacity: 0; transform: translate(0, 0) scaleY(.6); }
+  12% { opacity: 1; }
+  70% { opacity: .85; }
+  100% { opacity: 0; transform: translate(var(--dx), var(--len)) scaleY(1.9); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .compare__drips { display: none; }
+  .sq__tool { transform: none; }
+  .sq__arm, .sq__label, .sq__tool { transition: none; }
+}

@@ -1,0 +1,45 @@
+/* Magnetic buttons + tilt card helpers (custom cursor removed). */
+/* ===== Magnetic ===== */
+[data-magnetic] {
+  will-change: transform;
+  /* GSAP drives transform; keep colour transitions only */
+  transition-property: background-color, color, border-color, box-shadow, opacity;
+}
+.magnetic__inner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: inherit;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* ===== Tilt ===== */
+[data-tilt] {
+  transform-style: preserve-3d;
+  transition-property: box-shadow, border-color, background-color, opacity;
+}
+.tilt-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  --gx: 50%;
+  --gy: 50%;
+  background: radial-gradient(
+    circle at var(--gx) var(--gy),
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0.18) 28%,
+    rgba(255, 255, 255, 0) 60%
+  );
+  mix-blend-mode: soft-light;
+  transition: opacity 0.5s var(--ease-out);
+  z-index: 2;
+}
+.plan--featured .tilt-glare { mix-blend-mode: overlay; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-magnetic], [data-tilt] { will-change: auto; }
+  .tilt-glare { display: none; }
+}

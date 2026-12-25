@@ -1,0 +1,152 @@
+/* ===== Motion states — owner: agent "motion" (imported after sections.css) ===== */
+
+/* ---------- Preloader ---------- */
+.preloader {
+  position: fixed; inset: 0; z-index: 1000;
+  display: grid; place-items: center;
+  background: var(--bg);
+  clip-path: inset(0 0 0 0);
+  will-change: clip-path;
+  pointer-events: all;
+}
+.preloader__inner {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; gap: 1.5rem;
+  text-align: center;
+}
+.preloader__brand {
+  font-size: clamp(1.75rem, 5vw, 3.5rem); font-weight: 600; letter-spacing: -0.03em;
+}
+.preloader__count {
+  font-variant-numeric: tabular-nums; font-size: var(--fs-small);
+  letter-spacing: 0.2em; color: var(--ink-soft); font-weight: 600;
+  min-width: 3ch; text-align: center;
+}
+.preloader__wipe {
+  position: absolute; inset: -20% 0 0 0; z-index: 1;
+  background: linear-gradient(180deg, #B79CFF 0%, #6C8CFF 35%, #2EC4D6 75%, rgba(46, 196, 214, 0.6) 100%);
+  transform: translateY(100%);
+  will-change: transform;
+}
+
+/* ---------- Initial hidden states (JS only) ---------- */
+html.js [data-reveal] { opacity: 0; will-change: transform, opacity, filter; }
+html.js [data-reveal].is-revealed { opacity: 1; will-change: auto; }
+html.js [data-split]:not(.is-split) { visibility: hidden; }
+
+/* ---------- Split text masks ---------- */
+.split-line {
+  display: inline-block; overflow: hidden; vertical-align: top;
+  /* room for descenders and italic overhang without shifting layout */
+  padding: 0.06em 0.08em 0.14em; margin: -0.06em -0.08em -0.14em;
+}
+.split-word { display: inline-block; will-change: transform; }
+
+/* ---------- Nav states ---------- */
+.nav {
+  transition: transform .7s var(--ease-out), background-color .5s, box-shadow .5s,
+    backdrop-filter .5s, -webkit-backdrop-filter .5s, border-color .5s;
+  will-change: transform;
+}
+/* .nav.is-scrolled glass pill is styled in sections.css (.nav__inner::before) */
+.nav.is-hidden { transform: translateY(-110%); }
+body.menu-open .nav { transform: none; }
+
+/* ---------- Process progress / steps ---------- */
+.process__progress span { transform-origin: top center; will-change: transform; }
+.step { transition: opacity .6s var(--ease-out); }
+.process .step:not(.is-active) .step__num { opacity: .45; }
+.step__num { transition: opacity .6s var(--ease-out), color .6s var(--ease-out); }
+.step.is-active .step__num { color: var(--accent); }
+
+/* ---------- Work / marquee ---------- */
+.work__track { will-change: transform; }
+.project__media { will-change: transform; }
+.marquee__track { will-change: transform; }
+
+/* ---------- Dark theme (footer) ---------- */
+body { transition: color .9s var(--ease-out); }
+body.theme-dark {
+  --ink: #EAF2F9;
+  --ink-soft: #A9B9C9;
+  --ink-mute: #6F8296;
+  --line: rgba(234, 242, 249, 0.14);
+  --surface: rgba(255, 255, 255, 0.06);
+  --surface-strong: rgba(7, 19, 31, 0.8);
+  color: var(--ink);
+}
+
+/* ---------- Reduced motion / no-JS safety ---------- */
+html { scroll-padding-top: var(--nav-h); }
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-reveal] { opacity: 1; }
+  .nav.is-hidden { transform: none; }
+}
+html.reduced-motion [data-reveal] { opacity: 1 !important; }
+
+/* ===================== Round 2: squeegee page transition ===================== */
+.wipe-transition {
+  position: fixed; inset: 0; z-index: 200; overflow: hidden;
+  pointer-events: none; visibility: hidden;
+}
+.wipe-transition__film {
+  position: absolute; inset: 0; transform: translateX(-100%);
+  background:
+    linear-gradient(115deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 30%, rgba(255,255,255,.28) 55%, rgba(255,255,255,0) 80%),
+    linear-gradient(135deg, rgba(46,196,214,.55) 0%, rgba(108,140,255,.6) 55%, rgba(183,156,255,.55) 100%);
+  backdrop-filter: blur(26px) saturate(170%); -webkit-backdrop-filter: blur(26px) saturate(170%);
+  will-change: transform, clip-path;
+}
+.wipe-transition__blade {
+  position: absolute; top: 0; left: 0; height: 100%; width: 22px;
+  transform: translateX(-120px); will-change: transform;
+  background: linear-gradient(90deg, #8d9aa8 0%, #e8eef4 35%, #aab6c2 70%, #6f7c8a 100%); /* metal channel */
+  box-shadow: 0 0 40px rgba(255,255,255,.55), 0 0 2px rgba(0,0,0,.35);
+}
+.wipe-transition__rubber {
+  position: absolute; top: 0; bottom: 0; right: -5px; width: 6px;
+  background: #0a0f14; border-radius: 0 3px 3px 0;
+}
+.wipe-transition__handle {
+  position: absolute; top: 50%; right: calc(100% - 2px); width: clamp(72px, 12vw, 150px); height: 30px;
+  transform: translateY(-50%); border-radius: 15px 4px 4px 15px;
+  background: linear-gradient(180deg, #2a3541 0%, #0f161d 100%);
+  box-shadow: 0 10px 24px -8px rgba(0,0,0,.45);
+}
+
+/* ===================== Round 2: shine, wet line, glint, stat line ===================== */
+.split-word.is-shining {
+  background-image: linear-gradient(105deg, currentColor 0 36%, #7fe6f2 44%, #ffffff 50%, #c1adff 56%, currentColor 64% 100%);
+  background-size: 300% 100%; background-repeat: no-repeat;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: inherit;
+}
+
+.project__media::before { scale: var(--vs, 1); }
+.wet-line {
+  position: absolute; inset: 0; z-index: 3; pointer-events: none; transform: translateX(-100%);
+}
+.wet-line::after {
+  content: ''; position: absolute; top: 0; bottom: 0; right: 0; width: 3px;
+  background: linear-gradient(180deg, rgba(255,255,255,.2), #fff 20%, #fff 80%, rgba(255,255,255,.2));
+  box-shadow: 0 0 14px 3px rgba(255,255,255,.75), -10px 0 24px rgba(46,196,214,.45);
+}
+
+.plan__glint {
+  position: absolute; inset: 0; z-index: 4; pointer-events: none; border-radius: inherit; opacity: 0;
+  background: linear-gradient(105deg, transparent 38%, rgba(255,255,255,.55) 50%, transparent 62%) no-repeat;
+  background-size: 220% 100%; background-position: 160% 0; mix-blend-mode: overlay;
+}
+
+.stat__line {
+  display: block; height: 2px; width: 3.5rem; margin-top: .5rem; border-radius: 2px;
+  background: var(--accent-grad); transform-origin: left center; will-change: transform;
+}
+
+@media (max-width: 767.98px) {
+  .wipe-transition__handle { height: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wipe-transition__film { transform: none; }
+  .wet-line, .plan__glint { display: none; }
+}

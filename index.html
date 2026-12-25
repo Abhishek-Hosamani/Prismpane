@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Prism &amp; Pane — Premium Glass Cleaning</title>
+  <meta name="description" content="Prism & Pane — crystal-clear window and glass cleaning for homes, offices and high-rise buildings." />
+  <meta name="theme-color" content="#F4F7FA" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles/main.css" />
+</head>
+<body class="is-loading">
+
+  <!-- ============ PRELOADER (owner: animations) ============ -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <span class="preloader__brand">Prism <em>&amp;</em> Pane</span>
+      <span class="preloader__count" id="preloader-count">0</span>
+    </div>
+    <div class="preloader__wipe"></div>
+  </div>
+
+  <!-- ============ SQUEEGEE PAGE TRANSITION (owner: motion) ============ -->
+  <div class="wipe-transition" id="wipe-transition" aria-hidden="true">
+    <div class="wipe-transition__film"></div>
+    <div class="wipe-transition__blade"><span class="wipe-transition__rubber"></span><span class="wipe-transition__handle"></span></div>
+  </div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="#top" class="nav__logo">
+        <span class="nav__logo-mark"></span>Prism <em>&amp;</em> Pane
+      </a>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#work">Work</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a href="#quote" class="btn btn--primary nav__cta" data-magnetic>Get a Quote</a>
+      <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ MOBILE MENU (owner: interactions) ============ -->
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <nav class="mobile-menu__links">
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#work">Work</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="#quote">Get a Quote</a>
+    </nav>
+    <div class="mobile-menu__footer">
+      <a href="tel:+15550142020">+1 (555) 014-2020</a>
+      <a href="mailto:hello@prismandpane.com">hello@prismandpane.com</a>
+    </div>
+  </div>
+
+  <main id="top">
+
+    <!-- ============ HERO (3D: owner scene) ============ -->
+    <section class="hero" id="hero">
+      <canvas class="hero__canvas" id="hero-canvas" aria-hidden="true"></canvas>
+      <p class="hero__hint" aria-hidden="true">Move to wipe the glass</p>
+      <div class="container hero__content">
+        <p class="eyebrow" data-reveal>Window &amp; Glass Specialists — Since 2012</p>
+        <h1 class="hero__title" data-split>
+          Crystal clear,<br /><em>every single</em> pane.
+        </h1>
+        <p class="hero__lead" data-reveal>
+          Streak-free cleaning for homes, storefronts and skyscrapers. Eco-safe products, insured rope-access crews and a spotless guarantee.
+        </p>
+        <div class="hero__actions" data-reveal>
+          <a href="#quote" class="btn btn--primary" data-magnetic>Book a free quote</a>
+          <a href="#work" class="btn btn--ghost" data-magnetic>See our work</a>
+        </div>
+      </div>
+      <div class="hero__scroll" aria-hidden="true"><span>Scroll</span><i></i></div>
+    </section>
+
+    <!-- ============ TRUST / STATS ============ -->
+    <section class="stats" id="stats">
+      <div class="container stats__grid">
+        <div class="stat" data-reveal><span class="stat__num" data-count="12500">0</span><span class="stat__suffix">+</span><p>Windows cleaned</p></div>
+        <div class="stat" data-reveal><span class="stat__num" data-count="98">0</span><span class="stat__suffix">%</span><p>Repeat customers</p></div>
+        <div class="stat" data-reveal><span class="stat__num" data-count="45">0</span><span class="stat__suffix">fl</span><p>Highest building serviced</p></div>
+        <div class="stat" data-reveal><span class="stat__num" data-count="4.9" data-decimals="1">0</span><span class="stat__suffix">★</span><p>Average rating</p></div>
+      </div>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>Northwind Offices</span><span>Harbor &amp; Co.</span><span>Lumen Hotels</span><span>Atlas Tower</span><span>Greenleaf Homes</span><span>Vertex Retail</span>
+          <span>Northwind Offices</span><span>Harbor &amp; Co.</span><span>Lumen Hotels</span><span>Atlas Tower</span><span>Greenleaf Homes</span><span>Vertex Retail</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section class="services section" id="services">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow" data-reveal>What we do</p>
+          <h2 class="section__title" data-split>Services built for <em>every surface</em></h2>
+        </header>
+        <div class="services__grid">
+          <article class="service-card" data-reveal data-tilt>
+            <span class="service-card__index">01</span>
+            <h3>Residential Windows</h3>
+            <p>Inside &amp; out, frames, sills and screens — your home, flooded with light.</p>
+            <span class="service-card__price">from $149</span>
+          </article>
+          <article class="service-card" data-reveal data-tilt>
+            <span class="service-card__index">02</span>
+            <h3>Commercial &amp; Storefront</h3>
+            <p>Scheduled daily, weekly or monthly service that keeps first impressions sharp.</p>
+            <span class="service-card__price">from $249</span>
+          </article>
+          <article class="service-card" data-reveal data-tilt>
+            <span class="service-card__index">03</span>
+            <h3>High-Rise &amp; Rope Access</h3>
+            <p>IRATA-certified technicians for towers and curtain walls up to 45 floors.</p>
+            <span class="service-card__price">custom quote</span>
+          </article>
+          <article class="service-card" data-reveal data-tilt>
+            <span class="service-card__index">04</span>
+            <h3>Solar Panel Cleaning</h3>
+            <p>Pure-water fed poles restore up to 25% lost panel efficiency.</p>
+            <span class="service-card__price">from $119</span>
+          </article>
+          <article class="service-card" data-reveal data-tilt>
+            <span class="service-card__index">05</span>
+            <h3>Post-Construction</h3>
+            <p>Paint, mortar and sticker removal without a single scratch.</p>
+            <span class="service-card__price">from $299</span>
+          </article>
+          <article class="service-card" data-reveal data-tilt>
+            <span class="service-card__index">06</span>
+            <h3>Glass Protection Coating</h3>
+            <p>Hydrophobic nano-coating keeps glass cleaner for up to 12 months.</p>
+            <span class="service-card__price">from $199</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROCESS (pinned on desktop) ============ -->
+    <section class="process section" id="process">
+      <div class="container process__inner">
+        <header class="section__head process__head">
+          <p class="eyebrow" data-reveal>How it works</p>
+          <h2 class="section__title" data-split>Spotless in <em>four steps</em></h2>
+          <div class="process__progress" aria-hidden="true"><span></span></div>
+          <div class="process__visual" id="process-visual" aria-hidden="true">
+            <canvas class="process__canvas"></canvas>
+            <span class="process__stamp">Spotless <b>&#10003;</b></span>
+            <span class="process__caption"></span>
+          </div>
+        </header>
+        <ol class="process__steps">
+          <li class="step" data-reveal>
+            <span class="step__num">01</span>
+            <div><h3>Request a quote</h3><p>Tell us about your space in under 60 seconds.</p></div>
+          </li>
+          <li class="step" data-reveal>
+            <span class="step__num">02</span>
+            <div><h3>On-site assessment</h3><p>We measure, inspect and confirm a fixed price — no surprises.</p></div>
+          </li>
+          <li class="step" data-reveal>
+            <span class="step__num">03</span>
+            <div><h3>Precision clean</h3><p>Uniformed, insured crews using eco-safe, pure-water systems.</p></div>
+          </li>
+          <li class="step" data-reveal>
+            <span class="step__num">04</span>
+            <div><h3>Spotless guarantee</h3><p>Not perfect? We return within 48 hours, free of charge.</p></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ BEFORE / AFTER (owner: interactions) ============ -->
+    <section class="compare section" id="compare">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow" data-reveal>The difference</p>
+          <h2 class="section__title" data-split>Drag to see <em>the clarity</em></h2>
+        </header>
+        <div class="compare__frame" id="compare-frame" data-reveal>
+          <div class="compare__img compare__img--after"><span class="compare__tag">After</span></div>
+          <div class="compare__img compare__img--before"><span class="compare__tag">Before</span></div>
+          <div class="compare__handle" role="slider" tabindex="0" aria-label="Before and after comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WORK / PORTFOLIO (horizontal scroll on desktop) ============ -->
+    <section class="work section" id="work">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow" data-reveal>Selected work</p>
+          <h2 class="section__title" data-split>Projects we've <em>made shine</em></h2>
+        </header>
+      </div>
+      <div class="work__viewport">
+        <div class="work__track">
+          <article class="project">
+            <div class="project__media project__media--1">
+              <span class="project__index">01 <i>/ 05</i></span>
+              <span class="project__badge">High-Rise</span>
+            </div>
+            <div class="project__meta">
+              <div class="project__title"><h3>Atlas Tower</h3><span class="project__loc">Downtown Clearwater · 2025</span></div>
+              <p class="project__desc">42-storey curtain wall cleaned by IRATA rope-access teams overnight — zero tenant disruption.</p>
+              <ul class="project__stats"><li><b>3,400</b><span>panes</span></li><li><b>6</b><span>nights</span></li><li><b>Quarterly</b><span>contract</span></li></ul>
+            </div>
+          </article>
+          <article class="project">
+            <div class="project__media project__media--2">
+              <span class="project__index">02 <i>/ 05</i></span>
+              <span class="project__badge">Commercial</span>
+            </div>
+            <div class="project__meta">
+              <div class="project__title"><h3>Lumen Hotel Lobby</h3><span class="project__loc">Harbor District · 2025</span></div>
+              <p class="project__desc">18 m glass atrium and skylights restored to a streak-free shine before the grand reopening.</p>
+              <ul class="project__stats"><li><b>18 m</b><span>atrium</span></li><li><b>1</b><span>day</span></li><li><b>Monthly</b><span>contract</span></li></ul>
+            </div>
+          </article>
+          <article class="project">
+            <div class="project__media project__media--3">
+              <span class="project__index">03 <i>/ 05</i></span>
+              <span class="project__badge">Residential</span>
+            </div>
+            <div class="project__meta">
+              <div class="project__title"><h3>Greenleaf Residence</h3><span class="project__loc">Greenleaf Hills · 2024</span></div>
+              <p class="project__desc">Floor-to-ceiling family home — inside &amp; out, frames, tracks and a hydrophobic coating.</p>
+              <ul class="project__stats"><li><b>64</b><span>panes</span></li><li><b>4 hrs</b><span>on site</span></li><li><b>Bi-annual</b><span>plan</span></li></ul>
+            </div>
+          </article>
+          <article class="project">
+            <div class="project__media project__media--4">
+              <span class="project__index">04 <i>/ 05</i></span>
+              <span class="project__badge">Storefront</span>
+            </div>
+            <div class="project__meta">
+              <div class="project__title"><h3>Vertex Flagship</h3><span class="project__loc">Main Street · 2023–now</span></div>
+              <p class="project__desc">Weekly before-opening clean keeps a busy retail frontage spotless for every customer.</p>
+              <ul class="project__stats"><li><b>52</b><span>weeks/yr</span></li><li><b>7 am</b><span>finish</span></li><li><b>Weekly</b><span>service</span></li></ul>
+            </div>
+          </article>
+          <article class="project">
+            <div class="project__media project__media--5">
+              <span class="project__index">05 <i>/ 05</i></span>
+              <span class="project__badge">Solar</span>
+            </div>
+            <div class="project__meta">
+              <div class="project__title"><h3>Sunridge Solar Farm</h3><span class="project__loc">Eastvale · 2025</span></div>
+              <p class="project__desc">Pure-water cleaning of 1,200 panels brought output back up by an average of 21%.</p>
+              <ul class="project__stats"><li><b>1,200</b><span>panels</span></li><li><b>+21%</b><span>output</span></li><li><b>Seasonal</b><span>plan</span></li></ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TESTIMONIALS (owner: interactions) ============ -->
+    <section class="testimonials section" id="testimonials">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow" data-reveal>Kind words</p>
+          <h2 class="section__title" data-split>Clients who <em>see the difference</em></h2>
+        </header>
+        <div class="testimonials__slider" id="testimonials-slider" data-reveal>
+          <div class="testimonials__track">
+            <figure class="quote-card">
+              <blockquote>"Our office has never looked brighter. The team was punctual, quiet and incredibly thorough."</blockquote>
+              <figcaption><strong>Jordan Ellis</strong><span>Facilities Lead, Northwind Offices</span></figcaption>
+            </figure>
+            <figure class="quote-card">
+              <blockquote>"They cleaned 42 floors of curtain wall without a single complaint from tenants. Remarkable."</blockquote>
+              <figcaption><strong>Priya Raman</strong><span>Property Manager, Atlas Tower</span></figcaption>
+            </figure>
+            <figure class="quote-card">
+              <blockquote>"Booked online in a minute, fixed price, and the windows look invisible. Booking again in spring."</blockquote>
+              <figcaption><strong>Sam Ortega</strong><span>Homeowner, Greenleaf</span></figcaption>
+            </figure>
+            <figure class="quote-card">
+              <blockquote>"Our solar output jumped noticeably the week after. Wish we'd called them sooner."</blockquote>
+              <figcaption><strong>Alex Kim</strong><span>Operations, Sunridge Solar</span></figcaption>
+            </figure>
+          </div>
+          <div class="testimonials__controls">
+            <button class="icon-btn" data-dir="prev" aria-label="Previous testimonial" data-magnetic>&larr;</button>
+            <div class="testimonials__dots"></div>
+            <button class="icon-btn" data-dir="next" aria-label="Next testimonial" data-magnetic>&rarr;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PRICING ============ -->
+    <section class="pricing section" id="pricing">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow" data-reveal>Plans</p>
+          <h2 class="section__title" data-split>Simple, <em>transparent</em> pricing</h2>
+          <div class="pricing__toggle" role="group" aria-label="Billing frequency" data-reveal>
+            <button class="is-active" data-plan="once">One-time</button>
+            <button data-plan="sub">Subscription <small>-15%</small></button>
+          </div>
+        </header>
+        <div class="pricing__grid">
+          <article class="plan" data-reveal data-tilt>
+            <h3>Essential</h3>
+            <p class="plan__price"><span class="plan__amount" data-once="149" data-sub="127">149</span><small>/visit</small></p>
+            <ul><li>Up to 20 panes</li><li>Exterior glass</li><li>Frames &amp; sills wiped</li></ul>
+            <a href="#quote" class="btn btn--ghost" data-magnetic data-plan-select="Essential">Choose Essential</a>
+          </article>
+          <article class="plan plan--featured" data-reveal data-tilt>
+            <span class="plan__badge">Most popular</span>
+            <h3>Signature</h3>
+            <p class="plan__price"><span class="plan__amount" data-once="249" data-sub="212">249</span><small>/visit</small></p>
+            <ul><li>Up to 45 panes</li><li>Interior &amp; exterior</li><li>Screens &amp; tracks detailed</li><li>Hydrophobic coating</li></ul>
+            <a href="#quote" class="btn btn--primary" data-magnetic data-plan-select="Signature">Choose Signature</a>
+          </article>
+          <article class="plan" data-reveal data-tilt>
+            <h3>Commercial</h3>
+            <p class="plan__price"><span class="plan__amount" data-once="499" data-sub="424">499</span><small>/visit</small></p>
+            <ul><li>Unlimited storefront glass</li><li>Flexible after-hours slots</li><li>Dedicated account manager</li></ul>
+            <a href="#quote" class="btn btn--ghost" data-magnetic data-plan-select="Commercial">Choose Commercial</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ QUOTE FORM, multi-step (owner: interactions) ============ -->
+    <section class="quote section" id="quote">
+      <canvas class="quote__canvas" id="quote-canvas" aria-hidden="true"></canvas>
+      <div class="container quote__inner">
+        <header class="section__head">
+          <p class="eyebrow" data-reveal>Free quote</p>
+          <h2 class="section__title" data-split>Let's make your <em>glass disappear</em></h2>
+          <p class="quote__lead" data-reveal>Three quick steps. We'll reply within 2 business hours.</p>
+        </header>
+        <form class="quote-form glass-panel" id="quote-form" novalidate data-reveal>
+          <div class="quote-form__progress"><span></span></div>
+          <p class="quote-form__step-label">Step <b class="js-step-current">1</b> of 3</p>
+
+          <fieldset class="quote-form__step is-active" data-step="1">
+            <legend>What do you need cleaned?</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="service" value="Residential" required /><span>Residential</span></label>
+              <label class="chip"><input type="radio" name="service" value="Commercial" /><span>Commercial</span></label>
+              <label class="chip"><input type="radio" name="service" value="High-Rise" /><span>High-Rise</span></label>
+              <label class="chip"><input type="radio" name="service" value="Solar" /><span>Solar</span></label>
+              <label class="chip"><input type="radio" name="service" value="Post-Construction" /><span>Post-Construction</span></label>
+            </div>
+            <label class="field"><span>Plan (optional)</span>
+              <select name="plan"><option value="">No preference</option><option>Essential</option><option>Signature</option><option>Commercial</option></select>
+            </label>
+          </fieldset>
+
+          <fieldset class="quote-form__step" data-step="2">
+            <legend>Tell us about the space</legend>
+            <label class="field"><span>Approx. number of windows</span>
+              <input type="range" name="windows" min="5" max="200" value="30" /><output class="js-windows-out">30</output>
+            </label>
+            <label class="field"><span>Preferred date</span><input type="date" name="date" required /></label>
+            <label class="field"><span>Address / ZIP</span><input type="text" name="address" placeholder="221B Clearwater Ave, 90210" required /></label>
+          </fieldset>
+
+          <fieldset class="quote-form__step" data-step="3">
+            <legend>How can we reach you?</legend>
+            <label class="field"><span>Full name</span><input type="text" name="name" autocomplete="name" placeholder="Jane Doe" required /></label>
+            <label class="field"><span>Email</span><input type="email" name="email" autocomplete="email" placeholder="jane@email.com" required /></label>
+            <label class="field"><span>Phone</span><input type="tel" name="phone" autocomplete="tel" placeholder="+1 555 000 0000" /></label>
+          </fieldset>
+
+          <div class="quote-form__success" hidden>
+            <h3>Thank you! ✨</h3>
+            <p>Your quote request is in. We'll be in touch within 2 business hours.</p>
+          </div>
+
+          <div class="quote-form__nav">
+            <button type="button" class="btn btn--ghost js-prev" disabled>Back</button>
+            <button type="button" class="btn btn--primary js-next" data-magnetic>Continue</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ FAQ (owner: interactions) ============ -->
+    <section class="faq section" id="faq">
+      <div class="container faq__inner">
+        <header class="section__head">
+          <p class="eyebrow" data-reveal>FAQ</p>
+          <h2 class="section__title" data-split>Questions, <em>answered</em></h2>
+        </header>
+        <div class="faq__list">
+          <details class="faq__item" data-reveal><summary>Are you insured?</summary><div class="faq__body"><p>Yes — $5M general liability and full workers' compensation for every technician.</p></div></details>
+          <details class="faq__item" data-reveal><summary>Do I need to be home?</summary><div class="faq__body"><p>Only for interior cleaning. Exterior-only visits can be done while you're away.</p></div></details>
+          <details class="faq__item" data-reveal><summary>What if it rains?</summary><div class="faq__body"><p>Our pure-water system leaves no residue, so light rain won't spot your glass. For storms we'll reschedule free.</p></div></details>
+          <details class="faq__item" data-reveal><summary>Are your products safe for pets and plants?</summary><div class="faq__body"><p>Absolutely. We use biodegradable, non-toxic solutions and deionised water.</p></div></details>
+          <details class="faq__item" data-reveal><summary>How do I pay?</summary><div class="faq__body"><p>Card, bank transfer or invoice (commercial). You only pay after you're happy with the result.</p></div></details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__cta">
+        <h2 data-split>Ready to <em>see clearly?</em></h2>
+        <a href="#quote" class="btn btn--primary btn--lg" data-magnetic>Get your free quote</a>
+      </div>
+      <div class="footer__grid">
+        <div>
+          <a href="#top" class="nav__logo"><span class="nav__logo-mark"></span>Prism <em>&amp;</em> Pane</a>
+          <p class="footer__tag">Premium window &amp; glass cleaning.<br />Serving Clearwater Bay since 2012.</p>
+        </div>
+        <div><h4>Contact</h4><a href="tel:+15550142020">+1 (555) 014-2020</a><a href="mailto:hello@prismandpane.com">hello@prismandpane.com</a><p>88 Lucent Street, Clearwater Bay</p></div>
+        <div><h4>Explore</h4><a href="#services">Services</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+        <div><h4>Follow</h4><a href="#">Instagram</a><a href="#">LinkedIn</a><a href="#">Facebook</a></div>
+      </div>
+      <div class="footer__bottom"><span>© <span id="year">2026</span> Prism &amp; Pane Ltd.</span><span>Crafted with clarity.</span></div>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

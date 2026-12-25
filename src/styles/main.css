@@ -1,0 +1,8 @@
+/* Entry stylesheet — import order matters. Each partial has ONE owner. */
+@import './base.css';        /* owner: planner (tokens, reset, buttons, container) */
+@import './sections.css';    /* owner: agent "sections-ui" */
+@import './components.css';  /* owner: agent "interactions" */
+@import './animations.css';  /* owner: agent "motion" */
+@import './pointer-fx.css';   /* magnetic + tilt helpers */
+@import './compare.css';      /* squeegee before/after */
+@import './process.css';      /* process window-cleaning story */
